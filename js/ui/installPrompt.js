@@ -31,16 +31,29 @@ export function initInstallPrompt() {
 
   const ua = window.navigator.userAgent;
   const isIos = /iphone|ipad|ipod/i.test(ua);
+  const isSocialBrowser = /instagram|\bFBAN\b|\bFBAV\b|\bFB_IAB\b|\bFB4A\b|\bFBIOS\b|tiktok|musical_ly|bytedance|\baweme\b|snapchat|linkedin|twitter/i.test(ua);
   const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
   const isFirefoxAndroid = /android/i.test(ua) && /firefox/i.test(ua);
 
+  // Social apps often cannot install the app from their built-in browser.
+  if (isSocialBrowser) {
+    if (descEl) {
+      const browser = isIos ? 'Safari' : 'Chrome';
+      descEl.textContent = `To install, tap the three dots (⋯) or menu in this app and choose "Open in browser" or "Open in ${browser}". Then use your browser's install or Add to Home Screen option.`;
+    }
+    if (installBtn) {
+      installBtn.style.display = 'none';
+    }
+    bannerElement.style.display = 'flex';
+  }
+
   // 1. Android Chromium flow
-  if (deferredInstallPrompt) {
+  if (!isSocialBrowser && deferredInstallPrompt) {
     bannerElement.style.display = 'flex';
   }
 
   // 2. iOS Safari instructional flow
-  if (isIos && isSafari) {
+  if (!isSocialBrowser && isIos && isSafari) {
     if (descEl) {
       descEl.textContent = 'Tap the Share button (⎋) and select "Add to Home Screen" (➕).';
     }
@@ -51,7 +64,7 @@ export function initInstallPrompt() {
   }
 
   // 3. Firefox Android instructional flow
-  if (isFirefoxAndroid) {
+  if (!isSocialBrowser && isFirefoxAndroid) {
     if (descEl) {
       descEl.textContent = 'Tap the address bar install icon or menu (⋮) and select "More" -> "Add to Home screen").';
     }
@@ -61,7 +74,7 @@ export function initInstallPrompt() {
     bannerElement.style.display = 'flex';
   }
 
-  if (isFirefoxAndroid || (isIos && isSafari)) {
+  if (!isSocialBrowser && (isFirefoxAndroid || (isIos && isSafari))) {
   setTimeout(() => {
     if (bannerElement) {
       bannerElement.style.display = 'none';

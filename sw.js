@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'chiaogoo-workspace-';
-const CACHE_NAME = `${CACHE_PREFIX}v11`;
+const CACHE_NAME = `${CACHE_PREFIX}v12`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -20,6 +20,7 @@ const ASSETS_TO_CACHE = [
   '/js/ui/accessories.js',
   '/js/ui/cables.js',
   '/js/ui/compatibilityModal.js',
+  '/js/ui/installPrompt.js',
   '/js/ui/tips.js'
 ];
 
